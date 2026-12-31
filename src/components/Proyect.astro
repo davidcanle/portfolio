@@ -5,22 +5,39 @@ interface Props {
   title: string;
   description: string;
   link?: string;
-  isNew?: boolean;
+  badge?: string;
+  tags?: string[];
+  featured?: boolean;
 }
-const { title, description, link, isNew = false } = Astro.props;
+const { title, description, link, badge, tags = [], featured = false } = Astro.props;
+const isGithub = link?.startsWith("https://github.com/");
 ---
-<article class="w-full sm:w-72 rounded-2xl p-6 border border-red-300 bg-red-50 dark:border-transparent dark:bg-neutral-700/60">
-  <h3 class="text-xl font-semibold text-balance text-neutral-800 dark:text-white">{title}</h3>
-  <p class="mt-2 text-pretty text-neutral-600 dark:text-neutral-300">{description}</p>
-  {isNew && <span class="inline-block mt-4 rounded-full bg-yellow-200 dark:bg-yellow-100 px-3 py-0.5 text-sm font-medium text-neutral-900 whitespace-nowrap">En desarrollo</span>}
+<article
+  class:list={[
+    "w-full rounded-2xl p-6 border border-red-300 bg-red-50 dark:border-transparent dark:bg-neutral-700/60",
+    featured ? "sm:w-72 md:w-[37.5rem] lg:w-[57rem] sm:p-8" : "sm:w-72",
+  ]}
+>
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+    <h3 class:list={["font-semibold text-balance text-neutral-800 dark:text-white", featured ? "text-2xl" : "text-xl"]}>{title}</h3>
+    {badge && <span class="rounded-full bg-yellow-200 dark:bg-yellow-100 px-3 py-0.5 text-sm font-medium text-neutral-900 whitespace-nowrap">{badge}</span>}
+  </div>
+  <p class="mt-2 max-w-prose text-pretty text-neutral-600 dark:text-neutral-300">{description}</p>
+  {tags.length > 0 && (
+    <ul class="flex flex-wrap gap-2 mt-4" aria-label="Tecnologías">
+      {tags.map((tag) => (
+        <li class="rounded-full border border-red-400 bg-white dark:bg-red-400/10 px-3 py-1 text-sm text-neutral-800 dark:text-neutral-100">{tag}</li>
+      ))}
+    </ul>
+  )}
   {link && (
     <a
       class="inline-flex items-center gap-2 mt-4 font-medium text-neutral-800 dark:text-white underline underline-offset-4 decoration-red-400 decoration-2 hover:text-red-600 dark:hover:text-red-300 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-400"
       href={link}
-      aria-label={`Ver ${title} en GitHub`}
+      aria-label={isGithub ? `Ver en GitHub: ${title}` : `Visitar la web: ${title}`}
     >
-      <GithubIcon class="size-5" aria-hidden="true" />
-      Ver en GitHub
+      {isGithub && <GithubIcon class="size-5" aria-hidden="true" />}
+      {isGithub ? "Ver en GitHub" : "Visitar la web"}
     </a>
   )}
 </article>
