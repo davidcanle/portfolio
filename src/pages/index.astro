@@ -1,0 +1,135 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Avatar from "../components/Avatar.astro";
+import CVDownloader from "../components/CVDownloader.astro";
+import SocialButton from "../components/SocialButton.astro";
+import GithubIcon from "../components/icons/Github.astro";
+import LinkedinIcon from "../components/icons/Linkedin.astro";
+import MailIcon from "../components/icons/Mail.astro";
+import DownloadArrowIcon from "../components/icons/DownloadArrow.astro";
+import Experience from "../components/Experience.astro";
+import SectionContainer from "../components/SectionContainer.astro";
+import SectionTitle from "../components/SectionTitle.astro";
+import SquiggleIcon from "../components/icons/Squiggle.astro";
+import BriefcaseIcon from "../components/icons/Briefcase.astro";
+import LayoutIcon from "../components/icons/Layout.astro";
+import FrontSkills from "../components/FrontSkills.astro";
+import BackSkills from "../components/BackSkills.astro";
+import Proyects from "../components/Proyects.astro";
+---
+
+<Layout title="David Canle Portfolio">
+	<main class="w-full">
+		<SectionContainer
+			id="inicio"
+			class="flex-col md:flex-row gap-8 lg:gap-16 max-w-6xl mx-auto px-6 pt-8 pb-16 md:py-20"
+		>
+			<Avatar />
+			<div
+				class="flex flex-col items-center md:items-start gap-5 text-center md:text-start"
+			>
+				<div class="flex flex-col gap-2">
+					<p class="text-lg lg:text-xl text-neutral-600 dark:text-neutral-300">
+						Desarrollador Web en <a
+							class="underline underline-offset-4 decoration-red-400 decoration-2 hover:text-red-600 dark:hover:text-red-300 transition-colors"
+							href="https://www.siroko.com/">Siroko</a
+						>
+					</p>
+					<h1
+						class="text-5xl lg:text-7xl font-bold tracking-tight text-neutral-800 dark:text-white"
+					>
+						David Canle
+					</h1>
+				</div>
+				<p
+					class="max-w-prose text-pretty text-base lg:text-lg leading-relaxed text-neutral-700 dark:text-neutral-200"
+				>
+					Soy un <span
+						class="font-semibold text-yellow-700 dark:text-yellow-100"
+						>desarrollador web con más de 4 años de experiencia en <span class="whitespace-nowrap">e-commerce</span></span
+					>, especializado en backend con PHP (Symfony y Laravel). Trabajo con Docker, CI/CD en GitLab, Redis y Elasticsearch, aplicando arquitectura hexagonal, CQRS y TDD, e integro IA generativa en mi día a día. Actualmente vivo en <span
+						class="font-semibold text-red-600 dark:text-red-300"
+						>Gijón, Asturias</span
+					>. Siempre con ganas de empezar un nuevo desarrollo.
+				</p>
+				<div class="flex flex-wrap justify-center items-center gap-5 mt-2">
+					<CVDownloader>
+						<DownloadArrowIcon />
+					</CVDownloader>
+					<div class="flex gap-3">
+						<SocialButton
+							href="https://github.com/davidcanle"
+							aria-label="GitHub"
+						>
+							<GithubIcon class="size-6" />
+						</SocialButton>
+						<SocialButton
+							href="mailto:davidcanle@hotmail.com"
+							aria-label="Enviar un correo"
+						>
+							<MailIcon class="size-6" />
+						</SocialButton>
+						<SocialButton
+							href="https://www.linkedin.com/in/davidcanle/"
+							aria-label="LinkedIn"
+						>
+							<LinkedinIcon class="size-5" />
+						</SocialButton>
+					</div>
+				</div>
+			</div>
+		</SectionContainer>
+
+		<svg
+			class="w-full bg-red-400 block -mb-px"
+			viewBox="0 0 1440 79"
+			aria-hidden="true"
+			xmlns="http://www.w3.org/2000/svg"
+		>
+			<path
+				class="fill-white dark:fill-surface"
+				d="M-100 79C-100 79 218.416 23.165 693.5 23.165C1168.58 23.165 1487 79 1487 79V0H-100V79Z"
+			></path>
+		</svg>
+		<SectionContainer class="flex-col bg-red-400 pt-6" id="experiencia-laboral">
+			<SectionTitle class="text-neutral-950">
+				<BriefcaseIcon slot="icon" class="size-9 sm:size-14 shrink-0" />
+				Experiencia y formación
+			</SectionTitle>
+			<Experience />
+		</SectionContainer>
+		<svg
+			class="w-full bg-red-400 block -mt-px"
+			viewBox="0 0 1440 78"
+			aria-hidden="true"
+			xmlns="http://www.w3.org/2000/svg"
+		>
+			<path
+				class="fill-white dark:fill-surface"
+				d="M-100 0C-100 0 218.416 55.835 693.5 55.835C1168.58 55.835 1487 0 1487 0V79H-100V0Z"
+			></path>
+		</svg>
+
+		<SectionContainer id="frontend-skills" class="flex-col pt-12 sm:pt-16">
+			<SectionTitle>
+				<SquiggleIcon slot="icon" class="w-12 sm:w-40 text-red-400" />
+				Front-end skills
+				<SquiggleIcon slot="after" class="w-12 sm:w-40 text-red-400" />
+			</SectionTitle>
+			<FrontSkills />
+		</SectionContainer>
+
+		<SectionContainer id="backend-skills" class="flex-col pt-24 sm:pt-32">
+			<SectionTitle>
+				<LayoutIcon slot="icon" class="size-9 sm:size-14 text-red-400" />
+				Back-end skills
+			</SectionTitle>
+			<BackSkills />
+		</SectionContainer>
+
+		<SectionContainer id="proyectos" class="flex-col pt-24 sm:pt-32 pb-24 sm:pb-32">
+			<SectionTitle>Proyectos</SectionTitle>
+			<Proyects />
+		</SectionContainer>
+	</main>
+</Layout>

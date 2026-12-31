@@ -1,0 +1,65 @@
+---
+import Skill from "./Skill.astro";
+import ThinkingFaceEmoji  from "./icons/ThinkingFaceEmoji.astro";
+const BACK_SKILLS = [
+    {
+        name: "Lenguajes",
+        items: ["PHP", "SQL", "Java", "C#", "C++", "Python"],
+    },
+    {
+        name: "Frameworks",
+        items: ["Symfony", "Laravel", "Spring Boot", "Node.js"],
+    },
+    {
+        name: "Datos y caché",
+        items: ["Redis", "Elasticsearch"],
+    },
+    {
+        name: "DevOps",
+        items: ["Docker", "GitLab CI/CD", "Ansible", "Git", "Linux"],
+    },
+    {
+        name: "Testing",
+        items: ["PHPUnit", "Tests funcionales", "TDD"],
+    },
+    {
+        name: "Arquitectura",
+        items: ["Hexagonal", "CQRS", "MVC", "APIs REST"],
+    },
+    {
+        name: "IA generativa",
+        items: ["Desarrollo asistido por LLM", "Creación de skills"],
+    },
+];
+---
+
+<div class="flex flex-col-reverse md:flex-row gap-12 lg:gap-20 w-full max-w-6xl mx-auto px-6">
+    <div class="md:w-1/2">
+        <div class="flex gap-3 items-start">
+            <ThinkingFaceEmoji class="size-8 shrink-0 text-red-500 dark:text-yellow-100"/>
+            <h3 class="text-2xl font-semibold text-balance text-neutral-800 dark:text-white">
+                ¿Dónde he adquirido mis habilidades de Back-end?
+            </h3>
+        </div>
+        <ul
+            class="list-disc pl-5 mt-6 flex flex-col gap-4 text-pretty leading-relaxed
+             text-neutral-600 dark:text-neutral-300 marker:text-red-400"
+        >
+            <li>
+                En Siroko, integrando APIs de marketplaces como Amazon, Decathlon, Veepee y Privalia, y gestionando sesiones con Redis y caché y búsquedas con Elasticsearch.
+            </li>
+            <li>
+                También en Siroko, con pipelines CI/CD en GitLab, despliegues con Ansible y contenedores Docker en Linux.
+            </li>
+            <li>
+                Desde hace un año integro IA generativa en mi día a día, trabajando con distintos LLM y creando skills propias para automatizar tareas.
+            </li>
+            <li>
+                En la Escuela de Ingeniería Informática de la Universidad de Oviedo.
+            </li>
+        </ul>
+    </div>
+    <div class="md:w-1/2 grid content-start gap-8 lg:grid-cols-2">
+        {BACK_SKILLS.map((skill) => <Skill {...skill} />)}
+    </div>
+</div>

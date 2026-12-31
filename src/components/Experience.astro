@@ -1,0 +1,65 @@
+---
+import ExperienceItem from "./ExperienceItem.astro";
+
+const EXPERIENCE = [
+    {
+        date: 'mar. 2022 - actualidad',
+        title: 'Desarrollador Web en Siroko',
+        items: [
+            'Desarrollo asistido por IA durante el último año: uso de distintos LLM y creación de skills personalizadas para automatizar tareas.',
+            'Dashboard de analítica para el panel de administración de la tienda online.',
+            'Integración con APIs de marketplaces: Amazon, Decathlon, Veepee y Privalia.',
+            'Funcionalidades de e-commerce: tarjeta regalo, facturación y click & collect.',
+            'Pipelines CI/CD en GitLab, despliegues con Ansible y contenerización con Docker en Linux.',
+            'Gestión de sesiones con Redis y de caché y búsquedas con Elasticsearch.',
+            'Testing automatizado con PHPUnit, Cypress y tests funcionales.',
+        ],
+        position: true
+    },
+    {
+        date: 'feb. 2019 - may. 2019',
+        title: 'Desarrollador en la Universidad de Oviedo (proyecto académico)',
+        items: [
+            'App de mensajería instantánea descentralizada con Solid, la tecnología de Tim Berners-Lee.',
+            'Reconocida como la 2ª mejor aplicación del proyecto.',
+            'Código incluido en el GitHub Arctic Code Vault.',
+        ],
+        position: false
+    },
+    {
+        date: '2017 - 2018',
+        title: 'Becario de soporte informático en la Universidad de Oviedo',
+        items: [
+            'Preparación de hardware y software para profesorado y alumnado.',
+            'Reparación de equipos, formateo e instalación de sistemas operativos.',
+            'Resolución de incidencias técnicas.',
+        ],
+        position: true
+    },
+    {
+        date: '2016 - 2023',
+        title: 'Estudios de Grado en Ingeniería Informática del Software',
+        items: [
+            'Escuela de Ingeniería Informática, Universidad de Oviedo.',
+            'Optativas: Videojuegos y Robótica.',
+        ],
+        position: false
+    },
+    {
+        date: '2014 - 2016',
+        title: 'Bachillerato Científico-Tecnológico',
+        items: ['CES San Eutiquio La Salle, Gijón.'],
+        position: true
+    },
+];
+---
+
+<ul class="timeline timeline-snap-icon max-md:timeline-compact timeline-vertical w-full max-w-5xl px-2 sm:px-6">
+    {
+        EXPERIENCE.map(experience => 
+            <li class="[&:last-child>hr]:hidden">
+                <ExperienceItem {...experience} />
+            </li>
+        )
+    }
+  </ul>

@@ -1,0 +1,11 @@
+---
+interface Props {
+    class?: string;
+}
+const { class: className = "text-neutral-800 dark:text-white" } = Astro.props;
+---
+<div class={`flex items-center justify-center gap-3 sm:gap-4 px-4 mb-10 sm:mb-14 ${className}`}>
+    <slot name="icon" />
+    <h2 class="text-2xl sm:text-5xl font-bold tracking-tight text-center text-balance"><slot /></h2>
+    <slot name="after" />
+</div>

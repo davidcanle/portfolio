@@ -1,0 +1,43 @@
+---
+import Skill from "./Skill.astro";
+import ThinkingFaceEmoji  from "./icons/ThinkingFaceEmoji.astro";
+const FRONT_SKILLS = [
+    {
+        name: "Lenguajes",
+        items: ["JavaScript", "TypeScript", "HTML", "CSS"],
+    },
+    {
+        name: "Frameworks",
+        items: ["Angular", "Astro", "Tailwind CSS", "Bootstrap"],
+    },
+    {
+        name: "Testing",
+        items: ["Cypress"],
+    },
+];
+---
+
+<div class="flex flex-col-reverse md:flex-row gap-12 lg:gap-20 w-full max-w-6xl mx-auto px-6">
+    <div class="md:w-1/2">
+        <div class="flex gap-3 items-start">
+            <ThinkingFaceEmoji class="size-8 shrink-0 text-red-500 dark:text-yellow-100"/>
+            <h3 class="text-2xl font-semibold text-balance text-neutral-800 dark:text-white">
+                ¿Dónde he adquirido mis habilidades de Front-end?
+            </h3>
+        </div>
+        <ul
+            class="list-disc pl-5 mt-6 flex flex-col gap-4 text-pretty leading-relaxed
+             text-neutral-600 dark:text-neutral-300 marker:text-red-400"
+        >
+            <li>
+                En Siroko, desarrollando funcionalidades de tienda online como la tarjeta regalo, la facturación y el click &amp; collect, y el dashboard de analítica del panel de administración.
+            </li>
+            <li>
+                En proyectos propios, como este portfolio, hecho con Astro y Tailwind CSS.
+            </li>
+        </ul>
+    </div>
+    <div class="md:w-1/2 grid content-start gap-8">
+        {FRONT_SKILLS.map((skill) => <Skill {...skill} />)}
+    </div>
+</div>

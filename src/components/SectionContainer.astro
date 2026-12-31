@@ -1,0 +1,10 @@
+---
+interface Props {
+    id: string;
+    class?: string;
+}
+const { id, class: className = "" } = Astro.props;
+---
+<section id={id} class={`flex justify-center items-center scroll-mt-20 ${className}`}>
+    <slot />
+</section>

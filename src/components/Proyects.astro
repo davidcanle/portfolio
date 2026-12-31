@@ -1,0 +1,18 @@
+---
+import Proyect from "./Proyect.astro";
+const PROYECTS = [
+    {
+        title: "Dechat",
+        description: "Mensajería descentralizada con Angular y Solid. Proyecto universitario en equipo, reconocido como la 2ª mejor aplicación.",
+        link: "https://github.com/Arquisoft/dechat_es4a",
+    },
+    { title: "Portfolio web", description: "Astro y Tailwind CSS", link: "https://github.com/davidcanle/portfolio" },
+    { title: "Bot para Discord", description: "Node.js", link: "https://github.com/davidcanle/Savoy-BOT" },
+    { title: "Videojuego en 3ª persona", description: "Unreal Engine" },
+    { title: "App móvil", description: "Android Studio" },
+    { title: "Hardware", description: "Robot con Arduino y NAS con Raspberry Pi" },
+];
+---
+<div class="flex flex-wrap justify-center gap-6 w-full px-6 max-w-5xl">
+    {PROYECTS.map((proyect) => <Proyect {...proyect} />)}
+</div>
